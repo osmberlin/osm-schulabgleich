@@ -419,7 +419,7 @@ export const de = {
       'Amtlicher Punkt und OSM-Objekt liegen {distance} auseinander. Das kommt vor, zum Beispiel bei mehreren Standorten oder großen Geländen. Prüfe die Zuordnung, wenn du hier mappst.',
     distanceErrorTitle: 'Abstand über 1 km: bitte prüfen',
     distanceErrorBody:
-      'Amtlicher Punkt und OSM-Objekt liegen {distance} auseinander. Wahrscheinlich stimmt hier etwas nicht: Zuordnung, Koordinaten oder eines der beiden Objekte.',
+      'Amtlicher Punkt und OSM-Objekt liegen {distance} auseinander. Wahrscheinlich stimmt hier etwas nicht: Zuordnung, Koordinaten oder eines der beiden Objekte. Deshalb zeigen wir keine Tag-Vorschläge aus amtlichen Daten.',
     /** `{modeLabel}` aus `matchModeLabel` */
     distanceReasonNotRef:
       'Größere Abstände akzeptieren wir nur bei einer eindeutigen Zuordnung über `ref`. Diese Zuordnung beruht auf {modeLabel}.',

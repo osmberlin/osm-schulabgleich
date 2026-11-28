@@ -13,6 +13,9 @@ type Props = {
 
 /** Collect suggestions once and render all OSM suggest sections. */
 export function SchoolOsmSuggestBlocks({ row, lon, lat }: Props) {
+  // A match rated `error` is probably wrong: never suggest official data for that OSM object.
+  if (row.distanceCheck === 'error') return null
+
   const { groups } = collectOsmTagSuggestions({
     officialId: row.officialId,
     officialName: row.officialName,
