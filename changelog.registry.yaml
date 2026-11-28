@@ -217,3 +217,7 @@ entries:
   - refs:
       - '0f3bdf3'
     hide: true
+  - refs:
+      - 'c8a7e3c'
+    descriptionMd: |
+      Bei einem roten Abstandsfehler (über 1 km) zeigt die Schuldetailseite keine Tag-Vorschläge aus amtlichen Daten mehr, weil die Zuordnung dann wahrscheinlich nicht stimmt. Der rote Hinweis erklärt das, MapRoulette verhält sich schon so.
