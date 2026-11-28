@@ -4,6 +4,10 @@ Automatisch aus `changelog.registry.yaml` erzeugt.
 
 ## 2026-11
 
+### `c8a7e3c`
+
+Bei einem roten Abstandsfehler (über 1 km) zeigt die Schuldetailseite keine Tag-Vorschläge aus amtlichen Daten mehr, weil die Zuordnung dann wahrscheinlich nicht stimmt. Der rote Hinweis erklärt das, MapRoulette verhält sich schon so.
+
 ### `94c27c7`
 
 Der nächtliche Datenabgleich läuft jetzt auch dann durch, wenn JedeSchule nicht erreichbar ist: Er nutzt die zuletzt geladenen amtlichen Daten weiter, statt abzubrechen.
