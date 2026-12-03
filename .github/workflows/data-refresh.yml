@@ -31,7 +31,7 @@ jobs:
           HUSKY: '0'
       - name: Restore run history from GitHub Actions cache
         id: run-history-restore
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: public/datasets/status/runs.jsonl
           key: run-history-${{ github.run_id }}
@@ -99,7 +99,7 @@ jobs:
 
       - name: Save run history to GitHub Actions cache
         if: always()
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: public/datasets/status/runs.jsonl
           key: run-history-${{ github.run_id }}
