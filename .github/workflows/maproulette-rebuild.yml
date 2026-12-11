@@ -6,13 +6,9 @@ on:
   # We still listen to Deploy GitHub Pages, but only rebuild after a full
   # Refresh Datasets run (Pages triggered by workflow_run). Code-push and
   # manual Pages deploys skip — see skip-unless-full-refresh.
-  # PAUSED: MapRoulette disabled API keys (v2 rebuild, HTTP 401). The job now uses the
-  # API v3 task upload with a personal access token (secret MAPROULETTE_TOKEN).
-  # Restore this trigger after the first manual (workflow_dispatch) upload worked:
-  # https://github.com/maproulette/maproulette-backend/issues/1288
-  # workflow_run:
-  #   workflows: ['Deploy GitHub Pages']
-  #   types: [completed]
+  workflow_run:
+    workflows: ['Deploy GitHub Pages']
+    types: [completed]
 
 permissions:
   contents: read
