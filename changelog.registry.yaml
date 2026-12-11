@@ -221,3 +221,11 @@ entries:
       - 'c8a7e3c'
     descriptionMd: |
       Bei einem roten Abstandsfehler (über 1 km) zeigt die Schuldetailseite keine Tag-Vorschläge aus amtlichen Daten mehr, weil die Zuordnung dann wahrscheinlich nicht stimmt. Der rote Hinweis erklärt das, MapRoulette verhält sich schon so.
+  - refs:
+      - '324d80f'
+      - '24915da'
+    hide: true
+  - refs:
+      - '849ca7c'
+    descriptionMd: |
+      Die beiden MapRoulette-Challenges „Fehlende Schulen anlegen“ und „Tags ergänzen“ (Tag Fix) werden wieder automatisch aktualisiert. MapRoulette hatte nach einem Sicherheitsvorfall die alten API-Keys abgeschaltet; der Abgleich lädt die Aufgaben jetzt über die neue MapRoulette-API hoch. Bereits erledigte Aufgaben behalten ihren Status, nicht mehr nötige Aufgaben werden geschlossen.
