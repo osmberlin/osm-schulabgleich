@@ -6,16 +6,12 @@ import {
 /**
  * Fail if hosted MapRoulette GeoJSON feeds are missing or are SPA HTML (GitHub Pages 404.html).
  */
-import { hostedMaprouletteMetaSchema } from '../lib/hostedMaprouletteMeta'
+import { hostedMaprouletteMetaSchema, hostedMetaUrl } from '../lib/hostedMaprouletteMeta'
 
 const FEEDS = [
   { label: 'tag-fix', url: maprouletteTagFixesPublicUrl },
   { label: 'creates', url: maprouletteSchoolCreatesPublicUrl },
 ] as const
-
-function metaUrl(geojsonUrl: string): string {
-  return geojsonUrl.replace(/\.json$/, '.meta.json')
-}
 
 async function probeMeta(url: string): Promise<void> {
   console.info(`Probing ${url}`)
@@ -47,7 +43,7 @@ async function probeGeojsonHead(url: string): Promise<void> {
 
 async function main() {
   for (const feed of FEEDS) {
-    await probeMeta(metaUrl(feed.url))
+    await probeMeta(hostedMetaUrl(feed.url))
     await probeGeojsonHead(feed.url)
   }
 }
