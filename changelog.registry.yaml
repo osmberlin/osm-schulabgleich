@@ -229,3 +229,6 @@ entries:
       - '849ca7c'
     descriptionMd: |
       Die beiden MapRoulette-Challenges „Fehlende Schulen anlegen“ und „Tags ergänzen“ (Tag Fix) werden wieder automatisch aktualisiert. MapRoulette hatte nach einem Sicherheitsvorfall die alten API-Keys abgeschaltet; der Abgleich lädt die Aufgaben jetzt über die neue MapRoulette-API hoch. Bereits erledigte Aufgaben behalten ihren Status, nicht mehr nötige Aufgaben werden geschlossen.
+  - refs:
+      - '7954c58'
+    hide: true
