@@ -232,3 +232,10 @@ entries:
   - refs:
       - '7954c58'
     hide: true
+  - refs:
+      - '1329eae'
+    descriptionMd: |
+      Die Schuldetailseite lädt schneller, vor allem in großen Ländern: Sie holt nur noch den Umriss der gezeigten Schule statt aller Umrisse des Landes (in Nordrhein-Westfalen rund 14 KB statt 892 KB). Außerdem zeigt der Kartenausschnitt jetzt immer das ganze Gelände.
+  - refs:
+      - 'd12753a'
+    hide: true

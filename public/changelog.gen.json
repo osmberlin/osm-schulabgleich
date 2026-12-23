@@ -1,9 +1,20 @@
 {
-  "generatedAt": "2026-12-11T06:52:51.443Z",
+  "generatedAt": "2026-12-23T22:08:43.721Z",
   "months": [
     {
       "month": "2026-12",
       "entries": [
+        {
+          "refs": [
+            "1329eae"
+          ],
+          "descriptionMd": "Die Schuldetailseite lädt schneller, vor allem in großen Ländern: Sie holt nur noch den Umriss der gezeigten Schule statt aller Umrisse des Landes (in Nordrhein-Westfalen rund 14 KB statt 892 KB). Außerdem zeigt der Kartenausschnitt jetzt immer das ganze Gelände.",
+          "committedAtIso": "2026-12-23T23:08:33+01:00",
+          "committedAtShort": "2026-12-23",
+          "refsDisplay": [
+            "1329eae"
+          ]
+        },
         {
           "refs": [
             "849ca7c"

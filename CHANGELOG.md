@@ -4,6 +4,10 @@ Automatisch aus `changelog.registry.yaml` erzeugt.
 
 ## 2026-12
 
+### `1329eae`
+
+Die Schuldetailseite lädt schneller, vor allem in großen Ländern: Sie holt nur noch den Umriss der gezeigten Schule statt aller Umrisse des Landes (in Nordrhein-Westfalen rund 14 KB statt 892 KB). Außerdem zeigt der Kartenausschnitt jetzt immer das ganze Gelände.
+
 ### `849ca7c`
 
 Die beiden MapRoulette-Challenges „Fehlende Schulen anlegen“ und „Tags ergänzen“ (Tag Fix) werden wieder automatisch aktualisiert. MapRoulette hatte nach einem Sicherheitsvorfall die alten API-Keys abgeschaltet; der Abgleich lädt die Aufgaben jetzt über die neue MapRoulette-API hoch. Bereits erledigte Aufgaben behalten ihren Status, nicht mehr nötige Aufgaben werden geschlossen.
