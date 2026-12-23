@@ -26,7 +26,9 @@ status/runs.dev.jsonl
 **/schools_official.geojson
 **/schools_official_points.json
 **/schools_osm.geojson
+# Single file from earlier pipeline versions, now split into `schools_osm_areas/`.
 **/schools_osm_areas.json
+**/schools_osm_areas/
 **/schools_matches_map.json
 **/schools_matches_detail.json
 # Germany-wide download CSV (and leftover per-Land copies from earlier pipeline versions).

@@ -87,6 +87,8 @@ jobs:
           test -f public/datasets/schools_official_de.meta.json
           test -f public/datasets/schools_osm_de.meta.json
           test -f public/datasets/jedeschule_stats.json
+          # The rebuild writes these; a restored artifact alone may still have the old single file.
+          test -d public/datasets/NW/schools_osm_areas
 
       - name: Remove processing-only artifacts before build
         run: |

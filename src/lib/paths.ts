@@ -17,8 +17,8 @@ export const nationalOsmMetaUrl = () =>
   datasetsUrl(`/datasets/${envScopedJsonFileName('schools_osm_de.meta.json')}`)
 export const stateOfficialUrl = (code: string) =>
   datasetsUrl(`/datasets/${code}/schools_official.geojson`)
-export const stateOsmAreasUrl = (code: string) =>
-  datasetsUrl(`/datasets/${code}/schools_osm_areas.json`)
+export const stateOsmAreasUrl = (code: string, shard: number) =>
+  datasetsUrl(`/datasets/${code}/schools_osm_areas/${shard}.json`)
 export const stateOsmMetaUrl = (code: string) =>
   datasetsUrl(`/datasets/${code}/schools_osm.meta.json`)
 export const stateMatchesMapUrl = (code: string) =>

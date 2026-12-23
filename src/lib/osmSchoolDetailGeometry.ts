@@ -1,9 +1,9 @@
 import type { Feature } from 'geojson'
 
 /**
- * Campus **polygon** for the detail map: **only** from lazy-loaded `schools_osm_areas.json`.
+ * Campus **polygon** for the detail map: **only** from lazy-loaded `schools_osm_areas/{shard}.json`.
  *
- * Outline geometry for users comes exclusively from `schools_osm_areas.json`.
+ * Outline geometry for users comes exclusively from `schools_osm_areas/{shard}.json`.
  * The match row carries `hasArea` and OSM ref, so no separate OSM point layer is needed.
  */
 export function resolveOsmSchoolAreaOutline(
@@ -19,7 +19,7 @@ export function resolveOsmSchoolAreaOutline(
 }
 
 /**
- * Whether to fetch `schools_osm_areas.json` for detail map outlines.
+ * Whether to fetch `schools_osm_areas/{shard}.json` for detail map outlines.
  */
 export function schoolMatchRowNeedsOsmAreasFetch(row: { hasArea?: boolean } | null): boolean {
   return row?.hasArea === true

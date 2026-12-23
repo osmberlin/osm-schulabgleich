@@ -77,7 +77,7 @@ export function SchoolDetail() {
   const needsOsmAreas = matchRow ? schoolMatchRowNeedsOsmAreasFetch(matchRow) : false
 
   const areasQ = useQuery({
-    ...stateOsmAreasQueryOptions(stateKey),
+    ...stateOsmAreasQueryOptions(stateKey, matchRow?.osmId ?? ''),
     enabled: !!stateKey && needsOsmAreas,
   })
 
@@ -128,7 +128,8 @@ export function SchoolDetail() {
     <>
       <SchoolDetailMapSection
         stateKey={stateKey}
-        isLoading={q.isLoading}
+        // The map frames its content on mount only, so wait for the outline.
+        isLoading={q.isLoading || areasQ.isLoading}
         isError={q.isError}
         data={q.data}
         matchRow={matchRow}

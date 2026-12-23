@@ -2,6 +2,7 @@ import { queryOptions } from '@tanstack/react-query'
 import type { Feature, FeatureCollection, MultiPolygon, Polygon } from 'geojson'
 import type { z } from 'zod'
 import { DATASET_FETCH_INIT, DATASET_QUERY_GC_MS, DATASET_QUERY_STALE_MS } from './cachePolicy'
+import { osmAreaShard } from './osmAreaShards'
 import {
   stateBoundaryUrl,
   stateMatchesDetailUrl,
@@ -105,17 +106,23 @@ export function stateBoundaryQueryOptions(stateKey: string) {
   })
 }
 
-export function stateOsmAreasQueryOptions(stateKey: string) {
+export function stateOsmAreasQueryOptions(stateKey: string, osmId: string) {
+  const shard = osmAreaShard(osmId)
   return queryOptions({
-    queryKey: ['state-osm-areas', stateKey] as const,
+    queryKey: ['state-osm-areas', stateKey, shard] as const,
     queryFn: async (): Promise<Record<string, Feature>> => {
-      const r = await fetch(stateOsmAreasUrl(stateKey), DATASET_FETCH_INIT)
-      if (!r.ok) return {}
+      const r = await fetch(stateOsmAreasUrl(stateKey, shard), DATASET_FETCH_INIT)
+      if (!r.ok) {
+        throw new Error('osm areas fetch')
+      }
       const data = (await r.json()) as unknown
       if (!data || typeof data !== 'object' || Array.isArray(data)) return {}
       return data as Record<string, Feature>
     },
-    staleTime: Infinity,
+    staleTime: DATASET_QUERY_STALE_MS,
+    gcTime: DATASET_QUERY_GC_MS,
+    // The map waits for this request; do not hold it back with long retries.
+    retry: 1,
   })
 }
 

@@ -82,7 +82,7 @@ export function SchoolDetailMapSection({
   data: StateSchoolsBundle | undefined
   matchRow: StateSchoolsMatchRow | null
   schoolKey: string
-  /** Deferred full OSM outlines (`schools_osm_areas.json`), keyed `way/id` / `relation/id`. */
+  /** Deferred full OSM outlines (`schools_osm_areas/{shard}.json`), keyed `way/id` / `relation/id`. */
   osmAreasByKey: Record<string, Feature> | undefined
   onNavigateToOtherSchool: (nextKey: string) => void
 }) {

@@ -1,11 +1,13 @@
 import { mkdir, readdir, rename, rm, stat, writeFile } from 'node:fs/promises'
 import path from 'node:path'
+import { OSM_AREA_SHARD_COUNT } from '../src/lib/osmAreaShards'
 import {
   collectPerLandUserFacingDatasets,
   collectRootDatasetSnapshotFiles,
   formatMiB,
   LAND_CODES,
   USER_FACING_FILES,
+  userFacingFileBytes,
 } from './lib/userFacingDatasetSizes'
 
 const DEFAULT_OUT = path.join('analysis', 'out', 'data-impact-report.md')
@@ -27,9 +29,9 @@ const PER_LAND_FILE_ROUTE_PURPOSE: Record<
     route: '`/bundesland/{code}` (+ reused in detail)',
     purpose: 'Compact official id→point index for map placement fallback and bbox filtering.',
   },
-  'schools_osm_areas.json': {
+  schools_osm_areas: {
     route: '`/bundesland/{code}/schule/…` (lazy)',
-    purpose: 'Campus polygons/lines (way/relation geoms) for the detail map.',
+    purpose: 'Campus outlines for the detail map, split by OSM id; the page loads one small file.',
   },
   'schools_matches_map.json': {
     route: '`/bundesland/{code}`',
@@ -222,9 +224,9 @@ async function collectPerStateDatasetSizes(datasetsRoot: string): Promise<PerSta
     for (const name of USER_FACING_FILES) {
       const p = path.join(datasetsRoot, code, name)
       try {
-        const s = await stat(p)
-        byFile[name] = s.size
-        totalBytes += s.size
+        const bytes = await userFacingFileBytes(p)
+        byFile[name] = bytes
+        totalBytes += bytes
       } catch {
         byFile[name] = 0
       }
@@ -427,7 +429,7 @@ async function main() {
     formatMiB(r.byFile['schools_matches_map.json'] ?? 0),
     formatMiB(r.byFile['schools_official.geojson'] ?? 0),
     formatMiB(r.byFile['schools_matches_detail.json'] ?? 0),
-    formatMiB(r.byFile['schools_osm_areas.json'] ?? 0),
+    formatMiB(r.byFile['schools_osm_areas'] ?? 0),
     formatMiB(r.totalBytes),
   ])
   lines.push(mdTable(stateHeaders, stateRows))
@@ -439,7 +441,7 @@ async function main() {
     bytesByFile('schools_osm.meta.json', perLand.byFile)
   const detailOnlyPerLandTotal =
     bytesByFile('schools_official.geojson', perLand.byFile) +
-    bytesByFile('schools_osm_areas.json', perLand.byFile) +
+    bytesByFile('schools_osm_areas', perLand.byFile) +
     bytesByFile('schools_matches_detail.json', perLand.byFile)
 
   lines.push('### Route-oriented payload slices (sum over 16 Länder)')
@@ -484,6 +486,7 @@ async function main() {
   const runsBytes = rootSnap.byPath['status/runs.jsonl'] ?? 0
   const stateSample = perState.find((r) => r.code === sampleState)
   const sp = stateSample?.byFile ?? {}
+  const osmAreaFileBytes = Math.round((sp['schools_osm_areas'] ?? 0) / OSM_AREA_SHARD_COUNT)
 
   lines.push('#### 1) State route (`/bundesland/{code}`)')
   lines.push('')
@@ -556,9 +559,9 @@ async function main() {
       'maybe (same file as state route list/search)',
     ],
     [
-      `\`datasets/${sampleState}/schools_osm_areas.json\` (lazy, when needed)`,
-      formatMiB(sp['schools_osm_areas.json'] ?? 0),
-      String(sp['schools_osm_areas.json'] ?? 0),
+      `\`datasets/${sampleState}/schools_osm_areas/{shard}.json\` (lazy, average file)`,
+      formatMiB(osmAreaFileBytes),
+      String(osmAreaFileBytes),
       'no (lazy request)',
     ],
     [

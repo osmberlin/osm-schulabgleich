@@ -55,6 +55,7 @@ import {
 import { jedeschuleUpstreamDatasetChanged } from './pipelineFreshness'
 import type { PipelineSourceMeta } from './pipelineMeta'
 import { writeGermanySchoolsMatchFiles } from './writeGermanySchoolsMatchFiles'
+import { writeOsmAreaShards } from './writeOsmAreaShards'
 
 function envScopedJsonFileName(fileName: string): string {
   if (process.env.GITHUB_ACTIONS === 'true') return fileName
@@ -91,7 +92,7 @@ const USER_FACING_COORD_DECIMALS = 4 as const
 /** Douglas–Peucker tolerance in degrees (~N/S meters ≈ tolerance * 111_320). */
 const OSM_USER_GEOMETRY_SIMPLIFY_TOLERANCE_DEG = 10 / 111_320
 
-/** Deferred polygon/line geometries for detail map (`schools_osm_areas.json`): full outline, no DP simplify. */
+/** Deferred polygon/line geometries for detail map (`schools_osm_areas/`): full outline, no DP simplify. */
 const OSM_AREAS_COORD_DECIMALS = 6 as const
 
 function roundToDecimals(value: number, decimals: number): number {
@@ -183,7 +184,7 @@ function osmRefKeyFromFeatureId(f: Feature): string | null {
 }
 
 /**
- * Full campus geometry for `schools_osm_areas.json`: closed-ring promotion + coordinate rounding only
+ * Full campus geometry for `schools_osm_areas/`: closed-ring promotion + coordinate rounding only
  * (used by detail map `resolveOsmSchoolAreaOutline`; no Douglas–Peucker so outlines stay complete).
  */
 function normalizeOsmGeometryForAreasFile(
@@ -201,7 +202,7 @@ function normalizeOsmGeometryForAreasFile(
 }
 
 /**
- * Point-only layer for lists/maps + `schools_osm_areas.json` entry with **full** campus geometry
+ * Point-only layer for lists/maps + `schools_osm_areas/` entry with **full** campus geometry
  * whenever we have a non-point outline and an OSM ref key (no heavy geometry on the main file).
  */
 function buildOsmUserPointFeatureAndArea(f: Feature): {
@@ -863,10 +864,8 @@ export async function runStateFirstPipeline(
     await rm(path.join(datasetsDir(projectRoot), code, 'schools_matches_overview.json'), {
       force: true,
     })
-    await writeJson(
-      path.join(datasetsDir(projectRoot), code, 'schools_osm_areas.json'),
-      osmAreasByKey,
-    )
+    await rm(path.join(datasetsDir(projectRoot), code, 'schools_osm_areas.json'), { force: true })
+    await writeOsmAreaShards(path.join(datasetsDir(projectRoot), code), osmAreasByKey)
     await writeJson(
       path.join(datasetsDir(projectRoot), code, 'schools_matches_map.json'),
       rowsStateMapUser,

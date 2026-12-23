@@ -21,11 +21,11 @@ export const LAND_CODES = [
   'TH',
 ] as const
 
-/** Per-land files copied to the static site and loaded by the app. */
+/** Per-land files (or folders of files) copied to the static site and loaded by the app. */
 export const USER_FACING_FILES = [
   'schools_official.geojson',
   'schools_official_points.json',
-  'schools_osm_areas.json',
+  'schools_osm_areas',
   'schools_matches_map.json',
   'schools_matches_detail.json',
   'schools_osm.meta.json',
@@ -54,6 +54,14 @@ export type RootSnapshotTotals = {
   byPath: Record<string, number>
 }
 
+/** Bytes of a file, or of all files in a folder; throws when it is missing. */
+export async function userFacingFileBytes(p: string): Promise<number> {
+  const s = await stat(p)
+  if (!s.isDirectory()) return s.size
+  const files = await Promise.all((await readdir(p)).map((name) => stat(path.join(p, name))))
+  return files.reduce((sum, f) => sum + f.size, 0)
+}
+
 /** Sizes of per-`{code}/` user-facing dataset files (sum over all Länder). */
 export async function collectPerLandUserFacingDatasets(
   datasetsRoot: string,
@@ -69,11 +77,11 @@ export async function collectPerLandUserFacingDatasets(
     for (const name of USER_FACING_FILES) {
       const p = path.join(dir, name)
       try {
-        const s = await stat(p)
-        totals.totalBytes += s.size
-        totals.byFile[name] = (totals.byFile[name] ?? 0) + s.size
-        const ext = path.extname(name) || '(none)'
-        totals.byExt[ext] = (totals.byExt[ext] ?? 0) + s.size
+        const bytes = await userFacingFileBytes(p)
+        totals.totalBytes += bytes
+        totals.byFile[name] = (totals.byFile[name] ?? 0) + bytes
+        const ext = path.extname(name) || '.json'
+        totals.byExt[ext] = (totals.byExt[ext] ?? 0) + bytes
       } catch {
         // Optional: file can be missing for partial datasets.
       }
