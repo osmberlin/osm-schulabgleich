@@ -11,4 +11,9 @@ describe('validateStateRouteSearch ref facet parsing', () => {
     const out = validateStateRouteSearch({ lref: ['missing_possible_ref', 'invalid_value'] })
     expect(out.lref).toEqual(['missing_possible_ref'])
   })
+
+  it('keeps only known lissue values', () => {
+    const out = validateStateRouteSearch({ lissue: ['relation_only', 'invalid_value'] })
+    expect(out.lissue).toEqual(['relation_only'])
+  })
 })

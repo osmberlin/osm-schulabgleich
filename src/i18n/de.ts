@@ -348,6 +348,11 @@ export const de = {
         'Abgleich erfolgt, aber Tags sind unvollständig – Tags präzisieren (`school` oder `isced:level`)',
       refHeading: 'OSM-Tag ref',
       refMissingPossible: 'Fehlt in OSM, aber aus amtlicher ID ableitbar (nur nutzbare IDs)',
+      osmMappingHeading: 'Erfassung in OSM',
+      osmMappingIssueLabel: {
+        amenity_education_mismatch: '`amenity` und `education` widersprechen sich – prüfen',
+        relation_only: 'Nur als Relation erfasst, die kein Multipolygon ist – prüfen',
+      },
       reset: 'Zurücksetzen',
       openHint: 'Filter wirken auf Kennzahlen, Karte und Trefferliste.',
     },
@@ -427,6 +432,14 @@ export const de = {
       'Die Zuordnung über `ref` ist eindeutig, aber das OSM-Objekt wurde zuletzt am {date} bearbeitet, also vor mehr als 2 Jahren.',
     distanceReasonRefUnknown:
       'Die Zuordnung über `ref` ist eindeutig, aber das letzte Bearbeitungsdatum des OSM-Objekts ist nicht bekannt.',
+    osmMappingMismatchTitle: 'amenity und education widersprechen sich',
+    osmMappingMismatchBody:
+      'Dieses Objekt ist mit `amenity={amenity}` und `education={education}` erfasst. Beide Tags sollen den gleichen Wert haben. Prüfe, was für eine Einrichtung es ist, und setze beide Tags auf den passenden Wert, zum Beispiel `school` für eine Schule. Sind hier zwei Einrichtungen, zum Beispiel Schule und Kindergarten, braucht jede ein eigenes Objekt.',
+    osmMappingRelationOnlyTitle: 'Schule ist nur als Relation type={type} erfasst',
+    osmMappingRelationOnlyTitleNoType: 'Schule ist nur als Relation ohne type erfasst',
+    osmMappingRelationOnlyBody:
+      'Viele Karten und Auswertungen erkennen diese Relation nicht als Schule. Besser ist eine Fläche um das ganze Schulgelände, nicht um ein einzelnes Gebäude. Besteht das Gelände aus mehreren getrennten Flächen, passt ein Multipolygon. Prüfe zuerst, ob es schon eine Schulfläche gibt. Verschiebe dann die Schul-Tags von der Relation dorthin, damit die Schule nicht doppelt erfasst ist. Bei Schulen mit mehreren Standorten kann `type=site` richtig sein.',
+    osmMappingWikiLead: 'Mehr im OSM-Wiki:',
     officialCoordsMissing: 'Koordinaten fehlen',
     officialCoordsOutsideBoundaryTitle: 'Amtliche Geoposition außerhalb des Bundeslandes',
     officialCoordsOutsideBoundaryBody:

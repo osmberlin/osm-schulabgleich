@@ -41,6 +41,13 @@ Für jede gematchte Zeile mit amtlichem Punkt wird der Abstand zum OSM-Schwerpun
 
 Das Bearbeitungsdatum (`osmLastEditedAt`) kommt aus dem Overpass-Zeitstempel des Elements (`out meta geom`, als `_pipelineOsmTimestamp`). Andere Metadaten (Nutzer, UID, Changeset, Version) werden nicht gespeichert. Ältere gecachte GeoJSON-Stände ohne Zeitstempel gelten als „unbekannt“. Bezugszeit ist `overpassResponseTimestamp`, nicht die aktuelle Uhrzeit.
 
+### Hinweise zur Erfassung in OSM
+
+Die Detailseite und der Filter „Erfassung in OSM“ der Bundesland-Übersicht zeigen Schulen, deren OSM-Objekt ungewöhnlich erfasst ist (`src/lib/osmMappingIssues.ts`):
+
+- `amenity_education_mismatch`: `amenity=*` und `education=*` sind beide gesetzt, haben aber keinen gemeinsamen Wert (`education=yes` zählt nicht). Nur `education=*` ohne `amenity=*` ist in Ordnung.
+- `relation_only`: Die Schule gibt es nur als Relation, die kein Multipolygon ist (z. B. `type=site`, `type=building`), und an derselben Stelle liegt kein anderes Schul-Objekt (kein Mitglied mit Schul-Tags, keine überlappende Bounding-Box). Die Pipeline ermittelt das beim OSM-Download (`scripts/lib/osmSchoolRelations.ts`) und speichert es als `osmRelationOnly` an der Zeile.
+
 ## Bundesland-Grenzen
 
 Die vereinfachten Grenzen liegen unter `public/bundesland-boundaries/{code}.geojson` (**OpenStreetMap**).

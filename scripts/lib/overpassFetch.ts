@@ -4,6 +4,7 @@ import osm2geojson from 'osm2geojson-ultra'
 import { z } from 'zod'
 import { attachOsmTimestampsFromOverpass } from './osmOverpassMeta'
 import { injectSchoolSiteRelationsFromOverpass } from './osmOverpassSchoolSites'
+import { markRelationOnlySchoolsFromOverpass } from './osmSchoolRelations'
 
 const INTERPRETERS = [
   'https://overpass-api.de/api/interpreter',
@@ -134,7 +135,10 @@ async function fetchSchoolsOsmOverpassQuery(query: string): Promise<OverpassOk> 
       )
       const gj = injectSchoolSiteRelationsFromOverpass(
         parsed.data as { elements?: unknown[] },
-        gjWithTimestamps,
+        markRelationOnlySchoolsFromOverpass(
+          parsed.data as { elements?: unknown[] },
+          gjWithTimestamps,
+        ),
       )
       const ts =
         typeof raw === 'object' && raw != null && 'osm3s' in raw

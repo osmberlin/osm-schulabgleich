@@ -3,6 +3,8 @@ import { useEffect, useId, useState } from 'react'
 import { de } from '../../i18n/de'
 import { cn } from '../../lib/cn'
 import { formatDeInteger } from '../../lib/formatNumber'
+import { InlineMarkdown } from '../../lib/InlineMarkdown'
+import { OSM_MAPPING_ISSUES, type OsmMappingIssue } from '../../lib/osmMappingIssues'
 import {
   STATE_FACET_MATCH_MODES,
   STATE_FACET_OSM_AMENITY,
@@ -21,7 +23,8 @@ import {
 import { stateRouteApi } from '../../lib/stateRouteApi'
 import { parseStateMapBboxSearchParam } from '../../lib/useStateMapBbox'
 
-type Bucket = { key: string | number; doc_count: number }
+/** itemsjs types the bucket keys of a multi-value facet as the array of its values. */
+type Bucket = { key: string | number | string[]; doc_count: number }
 
 type Aggregations = Record<string, { buckets: Bucket[] } | undefined>
 
@@ -97,6 +100,8 @@ export function StateOverviewFiltersDisclosure({
   setSchoolFormSignalScope,
   refStatuses,
   toggleRefStatus,
+  osmMappingIssues,
+  toggleOsmMappingIssue,
   resetExplorer,
   aggregations,
   filteredCount,
@@ -123,6 +128,8 @@ export function StateOverviewFiltersDisclosure({
   schoolFormSignalScope: SchoolFormSignalScope
   setSchoolFormSignalScope: (s: SchoolFormSignalScope) => void
   refStatuses: string[]
+  osmMappingIssues: string[]
+  toggleOsmMappingIssue: (issue: OsmMappingIssue, on: boolean) => void
   toggleRefStatus: (v: StateFacetRefStatus, on: boolean) => void
   resetExplorer: () => void
   aggregations: Aggregations | undefined
@@ -152,6 +159,7 @@ export function StateOverviewFiltersDisclosure({
   const schoolFormFamilyBuckets = aggregations?.schoolFormFamily?.buckets ?? []
   const schoolFormComboBuckets = aggregations?.schoolFormCombo?.buckets ?? []
   const refStatusBuckets = aggregations?.refStatus?.buckets ?? []
+  const osmMappingIssueBuckets = aggregations?.osmMappingIssue?.buckets ?? []
 
   const hasActiveExplorer =
     exploreQ.trim() !== '' ||
@@ -164,7 +172,8 @@ export function StateOverviewFiltersDisclosure({
     schoolFormFamilies.length > 0 ||
     schoolFormCombos.length > 0 ||
     schoolFormSignalScope !== 'both' ||
-    refStatuses.length > 0
+    refStatuses.length > 0 ||
+    osmMappingIssues.length > 0
   const summaryCountLabel = bboxFilterActive
     ? de.state.explorer.summaryCountsInBbox
     : de.state.explorer.summaryCountsTotal
@@ -424,6 +433,38 @@ export function StateOverviewFiltersDisclosure({
                       className="rounded border-zinc-500 text-emerald-600 focus:ring-emerald-500"
                     />
                     <span className="truncate">{de.state.explorer.refMissingPossible}</span>
+                  </span>
+                  <span className="shrink-0 text-zinc-400 tabular-nums">
+                    {formatDeInteger(count)}
+                  </span>
+                </label>
+              )
+            })}
+          </div>
+        </fieldset>
+
+        <fieldset className="mb-5">
+          <legend className="mb-2 text-xs font-medium text-zinc-300">
+            {de.state.explorer.osmMappingHeading}
+          </legend>
+          <div className="flex flex-col gap-2">
+            {OSM_MAPPING_ISSUES.map((v) => {
+              const bucket = osmMappingIssueBuckets.find((b) => String(b.key) === v)
+              const count = bucket?.doc_count ?? 0
+              const checked = osmMappingIssues.includes(v)
+              return (
+                <label
+                  key={v}
+                  className="flex cursor-pointer items-center justify-between gap-3 rounded-md border border-zinc-700/80 bg-zinc-950/60 px-3 py-2 text-xs has-[:checked]:border-emerald-800"
+                >
+                  <span className="inline-flex min-w-0 items-center gap-2">
+                    <input
+                      type="checkbox"
+                      checked={checked}
+                      onChange={(e) => toggleOsmMappingIssue(v, e.target.checked)}
+                      className="rounded border-zinc-500 text-emerald-600 focus:ring-emerald-500"
+                    />
+                    <InlineMarkdown>{de.state.explorer.osmMappingIssueLabel[v]}</InlineMarkdown>
                   </span>
                   <span className="shrink-0 text-zinc-400 tabular-nums">
                     {formatDeInteger(count)}

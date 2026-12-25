@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { OSM_MAPPING_ISSUES, type OsmMappingIssue } from './osmMappingIssues'
 import {
   parseOsmStyleMapSearchParam,
   serializeOsmStyleMapSearchParam,
@@ -55,6 +56,8 @@ type StateRouteSearch = {
   lssrc?: Exclude<SchoolFormSignalScope, 'both'>
   /** Facet: ref completeness status (usable-official-ref cases). */
   lref?: StateFacetRefStatus[]
+  /** Facet: unusual mapping in OSM (`amenity_education_mismatch` / `relation_only`). */
+  lissue?: OsmMappingIssue[]
   mask?: boolean
 }
 
@@ -141,6 +144,9 @@ export function validateStateRouteSearch(search: Record<string, unknown>): State
 
   const lref = normalizeEnumArray(stringList(search.lref), STATE_FACET_REF_STATUS)
   if (lref.length > 0) out.lref = lref
+
+  const lissue = normalizeEnumArray(stringList(search.lissue), OSM_MAPPING_ISSUES)
+  if (lissue.length > 0) out.lissue = lissue
 
   return out
 }

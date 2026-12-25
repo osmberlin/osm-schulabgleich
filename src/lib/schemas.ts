@@ -108,6 +108,8 @@ export const schoolsMatchRowSchema = z
     distanceMeters: z.number().nullable(),
     /** Letzte Bearbeitung des OSM-Objekts (ISO). Fehlt in älteren Datenständen: dann unbekannt. */
     osmLastEditedAt: z.string().nullable().optional(),
+    /** Schule nur als Relation erfasst, die kein Multipolygon ist, ohne anderes Schul-Objekt an derselben Stelle. */
+    osmRelationOnly: z.boolean().optional(),
     /** Bewertung des Abstands (Pipeline, Referenzzeit = OSM-Snapshot). */
     distanceCheck: z.enum(MATCH_DISTANCE_LEVELS).optional(),
     osmName: z.string().nullable(),

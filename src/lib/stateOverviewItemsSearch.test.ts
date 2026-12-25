@@ -98,9 +98,54 @@ describe('stateOverviewItemsSearch refStatus facet', () => {
       schoolFormCombos: [],
       schoolFormSignalScope: 'both',
       refStatuses: ['missing_possible_ref'],
+      osmMappingIssues: [],
     })
     const ids = collectFilteredIdsFromSearchResult(result)
     expect(ids).toEqual(new Set(['missing']))
+  })
+})
+
+describe('stateOverviewItemsSearch osmMappingIssue facet', () => {
+  it('counts and filters rows by mapping issue', () => {
+    const base = matchedRow({ key: 'fine', officialId: 'BE-03P11', ref: '03P11' })
+    const rows: StateMatchRow[] = [
+      base,
+      { ...base, key: 'mismatch', osmTags: { amenity: 'kindergarten', education: 'school' } },
+      { ...base, key: 'relation', osmRelationOnly: true },
+    ]
+    const search = (issues: string[]) =>
+      searchStateMatchesWithExplorer(createStateMatchItemsJsEngine(rows), {
+        query: '',
+        nameScope: 'both',
+        matchModes: [],
+        iscedLevels: [],
+        geoBoundaryIssues: [],
+        schoolKinds: [],
+        osmAmenities: [],
+        schoolFormFamilies: [],
+        schoolFormCombos: [],
+        schoolFormSignalScope: 'both',
+        refStatuses: [],
+        osmMappingIssues: issues,
+      })
+
+    expect(
+      search([]).data.aggregations.osmMappingIssue.buckets.map((b) => [b.key, b.doc_count]),
+    ).toEqual(
+      expect.arrayContaining([
+        ['amenity_education_mismatch', 1],
+        ['relation_only', 1],
+      ]),
+    )
+    expect(collectFilteredIdsFromSearchResult(search(['relation_only']))).toEqual(
+      new Set(['relation']),
+    )
+    expect(collectFilteredIdsFromSearchResult(search(['amenity_education_mismatch']))).toEqual(
+      new Set(['mismatch']),
+    )
+    expect(
+      collectFilteredIdsFromSearchResult(search(['relation_only', 'amenity_education_mismatch'])),
+    ).toEqual(new Set(['relation', 'mismatch']))
   })
 })
 
@@ -133,6 +178,7 @@ describe('stateOverviewItemsSearch schoolFormSignalSource facet', () => {
       schoolFormCombos: [],
       schoolFormSignalScope: 'official',
       refStatuses: [],
+      osmMappingIssues: [],
     })
     expect(collectFilteredIdsFromSearchResult(officialOnly)).toEqual(new Set(['official']))
 
@@ -148,6 +194,7 @@ describe('stateOverviewItemsSearch schoolFormSignalSource facet', () => {
       schoolFormCombos: [],
       schoolFormSignalScope: 'osm',
       refStatuses: [],
+      osmMappingIssues: [],
     })
     expect(collectFilteredIdsFromSearchResult(osmOnly)).toEqual(new Set(['osm']))
   })

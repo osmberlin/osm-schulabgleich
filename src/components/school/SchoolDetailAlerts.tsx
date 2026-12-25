@@ -13,7 +13,7 @@ import { schoolInMaprouletteCreates } from '../../lib/maprouletteAvailability'
 import { isNominatimCoordSource } from '../../lib/officialCoordSource'
 import type { StateMatchCategory } from '../../lib/stateMatchCategories'
 
-function SchoolDetailAlertCard({
+export function SchoolDetailAlertCard({
   toneClassName,
   titleId,
   title,

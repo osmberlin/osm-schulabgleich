@@ -1,4 +1,5 @@
 import { useNavigate } from '@tanstack/react-router'
+import { OSM_MAPPING_ISSUES, type OsmMappingIssue } from './osmMappingIssues'
 import {
   STATE_FACET_MATCH_MODES,
   STATE_FACET_OSM_AMENITY,
@@ -26,6 +27,7 @@ export function useStateOverviewExplorerFilter() {
   const schoolFormCombos = search.lscombo ?? []
   const schoolFormSignalScope: SchoolFormSignalScope = search.lssrc ?? 'both'
   const refStatuses = search.lref ?? []
+  const osmMappingIssues = search.lissue ?? []
 
   function setExploreQ(nextValue: string) {
     void navigate({
@@ -212,6 +214,21 @@ export function useStateOverviewExplorerFilter() {
     })
   }
 
+  function toggleOsmMappingIssue(issue: OsmMappingIssue, on: boolean) {
+    void navigate({
+      unsafeRelative: 'path',
+      replace: true,
+      resetScroll: false,
+      search: (prev) => {
+        const selected = new Set(prev.lissue)
+        if (on) selected.add(issue)
+        else selected.delete(issue)
+        const next = OSM_MAPPING_ISSUES.filter((v) => selected.has(v))
+        return { ...prev, lissue: next.length === 0 ? undefined : next }
+      },
+    })
+  }
+
   function resetExplorer() {
     void navigate({
       unsafeRelative: 'path',
@@ -230,6 +247,7 @@ export function useStateOverviewExplorerFilter() {
         lscombo: undefined,
         lssrc: undefined,
         lref: undefined,
+        lissue: undefined,
       }),
     })
   }
@@ -257,6 +275,8 @@ export function useStateOverviewExplorerFilter() {
     setSchoolFormSignalScope,
     refStatuses,
     toggleRefStatus,
+    osmMappingIssues,
+    toggleOsmMappingIssue,
     resetExplorer,
   }
 }

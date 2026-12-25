@@ -1,6 +1,7 @@
 import itemsjs from 'itemsjs'
 import type { z } from 'zod'
 import { officialRefCandidateFromSchoolId } from './officialRefCandidate'
+import { osmMappingIssues } from './osmMappingIssues'
 import { schoolsMatchRowSchema } from './schemas'
 
 export const STATE_MATCH_FACET_SCHOOL_KIND_NONE = '(keine)'
@@ -140,6 +141,7 @@ export function matchRowToItemsJsDoc(row: StateMatchRow) {
     schoolFormCombo,
     schoolFormSignalSource,
     refStatus,
+    osmMappingIssue: osmMappingIssues(row),
   }
 }
 
@@ -190,6 +192,8 @@ export function createStateMatchItemsJsEngine(rows: StateMatchRow[]) {
         size: 3,
         hide_zero_doc_count: true,
       },
+      // Both boxes ticked: rows with either issue.
+      osmMappingIssue: { title: 'Erfassung in OSM', size: 3, conjunction: false },
     },
   })
 }
@@ -206,6 +210,7 @@ export type ExplorerFilterState = {
   schoolFormCombos: string[]
   schoolFormSignalScope: SchoolFormSignalScope
   refStatuses: string[]
+  osmMappingIssues: string[]
 }
 
 export function searchStateMatchesWithExplorer(
@@ -223,6 +228,7 @@ export function searchStateMatchesWithExplorer(
   if (state.schoolFormSignalScope === 'official') filters.schoolFormSignalSource = ['official']
   if (state.schoolFormSignalScope === 'osm') filters.schoolFormSignalSource = ['osm']
   if (state.refStatuses.length > 0) filters.refStatus = state.refStatuses
+  if (state.osmMappingIssues.length > 0) filters.osmMappingIssue = state.osmMappingIssues
 
   return engine.search({
     query: state.query.trim() || undefined,

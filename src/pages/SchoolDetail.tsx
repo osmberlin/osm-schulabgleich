@@ -15,6 +15,7 @@ import { SchoolDetailLicenceWarnings } from '../components/school/SchoolDetailLi
 import { SchoolDetailMapSection } from '../components/school/SchoolDetailMapSection'
 import { SchoolDetailMatchDistance } from '../components/school/SchoolDetailMatchDistance'
 import { SchoolDetailMatchExplanation } from '../components/school/SchoolDetailMatchExplanation'
+import { SchoolDetailOsmMappingAlerts } from '../components/school/SchoolDetailOsmMappingAlerts'
 import { SchoolOsmSuggestBlocks } from '../components/school/SchoolOsmSuggestBlocks'
 import { de } from '../i18n/de'
 import { findOfficialSchoolFeature } from '../lib/findOfficialSchoolFeature'
@@ -180,6 +181,8 @@ export function SchoolDetail() {
           />
 
           <SchoolDetailMatchDistance row={matchRow} />
+
+          <SchoolDetailOsmMappingAlerts row={matchRow} />
 
           <SchoolOsmSuggestBlocks
             row={matchRow}

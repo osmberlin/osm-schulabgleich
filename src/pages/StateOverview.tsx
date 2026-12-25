@@ -51,7 +51,8 @@ export function StateOverview() {
     explorer.schoolFormFamilies.length > 0 ||
     explorer.schoolFormCombos.length > 0 ||
     explorer.schoolFormSignalScope !== 'both' ||
-    explorer.refStatuses.length > 0
+    explorer.refStatuses.length > 0 ||
+    explorer.osmMappingIssues.length > 0
   const [listSearchRequested, setListSearchRequested] = useState(false)
   const showSearch = listSearchRequested || hasExplorerSearchParams
   const showList = listSearchRequested
@@ -107,6 +108,7 @@ export function StateOverview() {
           schoolFormCombos: explorer.schoolFormCombos,
           schoolFormSignalScope: explorer.schoolFormSignalScope,
           refStatuses: explorer.refStatuses,
+          osmMappingIssues: explorer.osmMappingIssues,
         })
   const explorerIds = exploreResult ? collectFilteredIdsFromSearchResult(exploreResult) : null
 
@@ -206,6 +208,8 @@ export function StateOverview() {
               setSchoolFormSignalScope={explorer.setSchoolFormSignalScope}
               refStatuses={explorer.refStatuses}
               toggleRefStatus={explorer.toggleRefStatus}
+              osmMappingIssues={explorer.osmMappingIssues}
+              toggleOsmMappingIssue={explorer.toggleOsmMappingIssue}
               resetExplorer={explorer.resetExplorer}
               aggregations={exploreResult?.data.aggregations}
               filteredCount={listSearchMatchesAfterExplorer.length}

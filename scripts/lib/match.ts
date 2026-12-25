@@ -24,6 +24,7 @@ import type {
 import type { StateCode } from '../../src/lib/stateConfig'
 import { officialStateCode } from '../../src/lib/stateConfig'
 import { OSM_TIMESTAMP_PIPELINE_PROP } from './osmOverpassMeta'
+import { OSM_RELATION_ONLY_PIPELINE_PROP } from './osmSchoolRelations'
 
 export { centroidFromOsmGeometry } from '../../src/lib/osmGeometryCentroid'
 export { MATCH_RADIUS_KM }
@@ -115,6 +116,8 @@ export type OsmSchoolInput = {
   centroid: [number, number]
   /** OSM element `timestamp` (last edit). `null`/missing = unknown (older cached GeoJSON has none). */
   lastEditedAt?: string | null
+  /** Mapped as a relation that is not a multipolygon, without a school object in the same place. */
+  relationOnly?: boolean
 }
 
 /** Official record snapshot per ambiguous candidate (stored with the match; even if the ID is absent from state GeoJSON). */
@@ -150,6 +153,8 @@ export type MatchRowOut = {
   distanceMeters: number | null
   /** Last edit of the OSM object (ISO); `null` when unknown. Only on rows that have an OSM object. */
   osmLastEditedAt?: string | null
+  /** `true` when the school is mapped as a relation that is not a multipolygon, without a school object in the same place. */
+  osmRelationOnly?: boolean
   osmName: string | null
   osmTags: Record<string, string> | null
   /** Canonical German Schulart from `school` / `school:de` (see `canonicalSchoolKindDe`). */
@@ -354,6 +359,7 @@ export function buildOsmSchoolsFromGeoJson(fc: FeatureCollection): OsmSchoolInpu
       geometry: f.geometry,
       centroid: c,
       lastEditedAt: typeof editedRaw === 'string' && editedRaw !== '' ? editedRaw : null,
+      ...(p[OSM_RELATION_ONLY_PIPELINE_PROP] === true ? { relationOnly: true } : {}),
     })
   }
   return out
@@ -472,20 +478,20 @@ function extractRefMatches(
 
 /**
  * One post-pass for all match modes: `distanceMeters` for every `matched` row whose official record has
- * coordinates (name/website/address fallbacks have none from the pass itself), and `osmLastEditedAt` on rows with an OSM object.
+ * coordinates (name/website/address fallbacks have none from the pass itself), plus `osmLastEditedAt` and `osmRelationOnly` on rows with an OSM object.
  */
-function fillMatchedDistancesAndOsmEditDates(
+function fillMatchedDistancesAndOsmObjectInfo(
   rows: MatchRowOut[],
   withCoord: OfficialInput[],
   osmSchools: OsmSchoolInput[],
 ) {
   const officialById = new Map(withCoord.map((off) => [off.id, off] as const))
-  const lastEditedByOsmKey = new Map(
-    osmSchools.map((o) => [osmSchoolInputKey(o), o.lastEditedAt ?? null] as const),
-  )
+  const osmSchoolByKey = new Map(osmSchools.map((o) => [osmSchoolInputKey(o), o] as const))
   for (const row of rows) {
     if (row.osmType != null && row.osmId != null) {
-      row.osmLastEditedAt = lastEditedByOsmKey.get(`${row.osmType}/${row.osmId}`) ?? null
+      const osmSchool = osmSchoolByKey.get(`${row.osmType}/${row.osmId}`)
+      row.osmLastEditedAt = osmSchool?.lastEditedAt ?? null
+      if (osmSchool?.relationOnly) row.osmRelationOnly = true
     }
     if (row.category !== 'matched' || row.distanceMeters != null) continue
     const off = row.officialId != null ? officialById.get(row.officialId) : undefined
@@ -1127,7 +1133,7 @@ export function matchSchools(
     })
   }
 
-  fillMatchedDistancesAndOsmEditDates(rows, withCoord, osmSchools)
+  fillMatchedDistancesAndOsmObjectInfo(rows, withCoord, osmSchools)
 
   const officialNoCoordCount = rows.filter((r) => r.category === 'official_no_coord').length
   return { rows, officialNoCoordCount }
