@@ -4,6 +4,10 @@ Automatisch aus `changelog.registry.yaml` erzeugt.
 
 ## 2026-12
 
+### `05bbd01`
+
+Die Schuldetailseite weist jetzt auf ungewöhnlich erfasste Schulen in OSM hin: wenn sich `amenity` und `education` widersprechen und wenn eine Schule nur als Relation erfasst ist, die kein Multipolygon ist. Im Bundesland findest du diese Schulen über den neuen Filter „Erfassung in OSM“.
+
 ### `1329eae`
 
 Die Schuldetailseite lädt schneller, vor allem in großen Ländern: Sie holt nur noch den Umriss der gezeigten Schule statt aller Umrisse des Landes (in Nordrhein-Westfalen rund 14 KB statt 892 KB). Außerdem zeigt der Kartenausschnitt jetzt immer das ganze Gelände.

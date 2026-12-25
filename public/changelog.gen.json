@@ -1,9 +1,20 @@
 {
-  "generatedAt": "2026-12-23T22:08:43.721Z",
+  "generatedAt": "2026-12-25T13:02:24.719Z",
   "months": [
     {
       "month": "2026-12",
       "entries": [
+        {
+          "refs": [
+            "05bbd01"
+          ],
+          "descriptionMd": "Die Schuldetailseite weist jetzt auf ungewöhnlich erfasste Schulen in OSM hin: wenn sich `amenity` und `education` widersprechen und wenn eine Schule nur als Relation erfasst ist, die kein Multipolygon ist. Im Bundesland findest du diese Schulen über den neuen Filter „Erfassung in OSM“.",
+          "committedAtIso": "2026-12-25T14:02:18+01:00",
+          "committedAtShort": "2026-12-25",
+          "refsDisplay": [
+            "05bbd01"
+          ]
+        },
         {
           "refs": [
             "1329eae"

@@ -239,3 +239,7 @@ entries:
   - refs:
       - 'd12753a'
     hide: true
+  - refs:
+      - '05bbd01'
+    descriptionMd: |
+      Die Schuldetailseite weist jetzt auf ungewöhnlich erfasste Schulen in OSM hin: wenn sich `amenity` und `education` widersprechen und wenn eine Schule nur als Relation erfasst ist, die kein Multipolygon ist. Im Bundesland findest du diese Schulen über den neuen Filter „Erfassung in OSM“.
